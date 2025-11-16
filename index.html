@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL CUTTER</title>
+
+
+<style>
+    /* Fullscreen animated background */
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+}
+
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #1c1c1c, #0a0a0a, #232323, #000000);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    z-index: -1;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Center box with glass effect */
+.container {
+    width: 450px;
+    margin: 120px auto;
+    padding: 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    color: white;
+    box-shadow: 0px 0px 25px rgba(255,255,255,0.15);
+}
+
+.container h1 {
+    font-size: 40px;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+
+input[type="url"] {
+    width: 80%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 30px;
+    border: none;
+    background: #ff0066;
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff3385;
+}
+
+/* Short URL result box */
+.result-box {
+    margin-top: 30px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 15px;
+}
+
+.short-url {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.short-url input {
+    width: 60%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+
+.short-url button {
+    background: #00c3ff;
+}
+
+.short-url button:hover {
+    background: #4dd7ff;
+}
+
+a {
+    color: #00ffea;
+    display: block;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+    <h1>URL CUTTER</h1>
+    <p class="tagline">Shorten your long links instantly</p>
+
+    <form method="GET" action="/">
+        <input type="url" name="long_url" placeholder="Paste your link here..." required>
+        <button type="submit">Shorten</button>
+    </form>
+
+    {% if short_url %}
+    <div class="result-box">
+        <p>Your Short URL</p>
+        <div class="short-url">
+            <input type="text" id="shortLink" value="{{ short_url }}" readonly>
+            <button onclick="copyLink()">Copy</button>
+        </div>
+        <a href="{{ short_url }}" target="_blank">Open Link</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function copyLink() {
+    let copyText = document.getElementById("shortLink");
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
+    alert("Copied: " + copyText.value);
+}
+
+if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+    
+    let input = document.querySelector('input[name="long_url"]');
+    if (input) input.value = "";
+
+    let shortBox = document.getElementById("shortLink");
+    if (shortBox) shortBox.value = "";
+
+    let resultBox = document.querySelector(".result-box");
+    if (resultBox) resultBox.style.display = "none";
+}
+</script>
+
+
+
+</body>
+</html>
